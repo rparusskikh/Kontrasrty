@@ -1,0 +1,189 @@
+/* --- Основной контейнер страницы блога --- */
+.blog-page {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #F7F8FA;
+  color: #1A1A1A;
+  line-height: 1.5;
+  padding: 56px 0 90px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.blog-page *,
+.blog-page *::before,
+.blog-page *::after {
+  box-sizing: border-box;
+}
+
+.blog-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Заголовок раздела --- */
+.blog-hero {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+/* Круглый логотип вверху */
+.blog-hero__logo-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  border: 1px solid #EAECEF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  margin: 0 auto 20px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.blog-hero__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.blog-badge {
+  display: inline-block;
+  background-color: #ECEEF2;
+  color: #4A4E57;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 18px;
+}
+
+.blog-hero__title {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+  color: #1A1A1A;
+}
+
+.blog-hero__subtitle {
+  font-size: 16px;
+  color: #6E737D;
+  margin: 0;
+}
+
+/* --- Сетка карточек --- */
+.years-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 28px;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* --- Карточка года --- */
+.year-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1 1 320px;
+  max-width: 360px;
+  background-color: #FFFFFF;
+  border: 1px solid #EAECEF;
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.year-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  border-color: #D5D9E2;
+}
+
+/* Увеличенное круглое фото в карточке */
+.year-card__avatar-wrap {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  padding: 5px;
+  background: #FFFFFF;
+  border: 1px solid #EAECEF;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+  margin-bottom: 24px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.year-card__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.year-card:hover .year-card__avatar {
+  transform: scale(1.06);
+}
+
+.year-card__title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #1A1A1A;
+}
+
+.year-card__desc {
+  font-size: 14px;
+  color: #6E737D;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.year-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 11px 24px;
+  border-radius: 50px;
+  transition: background-color 0.2s ease;
+  margin-top: auto;
+}
+
+.year-card:hover .year-card__btn {
+  background-color: #333333;
+}
+
+/* --- Адаптив --- */
+@media (max-width: 768px) {
+  .blog-hero__title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 680px) {
+  .years-grid {
+    gap: 20px;
+  }
+  .year-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
