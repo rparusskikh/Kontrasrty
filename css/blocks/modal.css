@@ -1,0 +1,329 @@
+.modal {
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: var(--radius-md);
+  max-width: 720px;
+  width: calc(100% - 32px);
+  max-height: 90dvh;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+/* Затемнение заднего фона */
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal:focus {
+  outline: none;
+}
+
+.modal-section {
+  padding: 70px 0 90px;
+  background-color: var(--main-color);
+  color: var(--text-color);
+}
+
+.modal-section__container {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Левая колонка с контактами */
+.modal-info__title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-color);
+}
+
+.modal-info__subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.modal-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modal-info__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-info__label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
+}
+
+.modal-info__value {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.modal-info__link {
+  transition: opacity var(--transition-time) ease;
+}
+
+.modal-info__link:hover {
+  opacity: 0.7;
+}
+
+/* Карточка формы */
+.modal-form-card {
+  position: relative;
+  background-color: var(--main-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Кнопка закрытия (крестик справа сверху) */
+.modal__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: var(--layer-2);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--main-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color var(--transition-time) ease, border-color var(--transition-time) ease, color var(--transition-time) ease, transform var(--transition-time) ease;
+}
+
+.modal__close:hover {
+  background-color: var(--text-color);
+  border-color: var(--text-color);
+  color: var(--main-color);
+}
+
+.modal__close:active {
+  transform: scale(0.95);
+}
+
+.modal-form-card__header {
+  background-color: var(--bg-color);
+  padding: 28px 64px 28px 36px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-form-card__title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 8px;
+}
+
+.modal-form-card__desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.modal-form {
+  padding: 32px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.modal-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-form__group-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.modal-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.modal-form__row--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Поля ввода (без outline: none, чтобы работал Tab из globals.css) */
+.modal-form__input,
+.modal-form__textarea {
+  width: 100%;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-color);
+  transition: background-color var(--transition-time) ease, border-color var(--transition-time) ease;
+}
+
+.modal-form__input::placeholder,
+.modal-form__textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+.modal-form__input:focus,
+.modal-form__textarea:focus {
+  background-color: var(--main-color);
+  border-color: var(--text-color);
+}
+
+.modal-form__textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Чекбокс согласия */
+.modal-form__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+  margin-top: 2px;
+}
+
+.modal-form__checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.modal-form__checkbox-mark {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-hover);
+  border-radius: 4px;
+  background-color: var(--main-color);
+  margin-top: 1px;
+  position: relative;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color var(--transition-time) ease, border-color var(--transition-time) ease;
+}
+
+.modal-form__checkbox input:checked + .modal-form__checkbox-mark {
+  background-color: var(--text-color);
+  border-color: var(--text-color);
+}
+
+.modal-form__checkbox input:checked + .modal-form__checkbox-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 9px;
+  border: solid var(--main-color);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -58%) rotate(45deg);
+}
+
+.modal-form__checkbox-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.modal-form__checkbox-text a {
+  color: var(--text-color);
+  text-decoration: underline;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Кнопка отправки */
+.modal-form__btn {
+  align-self: flex-start;
+  background-color: var(--text-color);
+  color: var(--main-color);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 36px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-time) ease, transform var(--transition-time) ease;
+}
+
+.modal-form__btn:hover {
+  background-color: var(--btn-hover);
+}
+
+.modal-form__btn:active {
+  transform: scale(0.98);
+}
+
+/* Адаптив */
+@media (max-width: 960px) {
+  .modal-section__container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .modal-section {
+    padding: var(--section-padding-mob) 0 70px;
+  }
+
+  .modal__close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .modal-form-card__header {
+    padding: 24px 56px 24px 20px;
+  }
+
+  .modal-form {
+    padding: 24px 20px;
+  }
+
+  .modal-form__row--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-form__btn {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,150 @@
+.footer{
+    background-color: var(--text-color);
+    color: var(--footer-text-color);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 40px 0px;
+}
+
+.footer__container{
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.footer__header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.footer__logo-img{
+    width: 150px;
+}
+
+.footer__main{
+    display: flex;
+    margin-bottom: 40px;
+    gap: 50px;
+    border-bottom: 1px solid var(--footer-text-color);
+}
+
+@media (width < 1070px) {
+    .footer__main {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+}
+
+
+.footer__column {
+  width: 100%;
+  display: grid;
+  /* 3 равные колонки на десктопе */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.footer__column-2-3 {
+  /* На десктопе блок занимает 2-ю и 3-ю колонки общей сетки */
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+@media (width < 768px) {
+  .footer__column {
+    /* На мобильных одна общая колонка: .footer__contact сверху, .footer__column-2-3 снизу */
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer__column-2-3 {
+    grid-column: auto;
+    /* Внутри нижнего блока 2-я и 3-я колонки остаются рядом */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+.footer__menu__list{
+    gap: 5px;
+}
+
+.footer__useful-links{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 40px;
+}
+
+.footer__other{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 40px;
+}
+
+.footer__title{
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.footer__menu__list{
+    display: flex;
+    flex-direction: column;
+}
+
+.footer__media{
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+@media (width < 1070px) {
+    .footer__media {
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.footer-social{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px; /* Размер круга зависит от этого отступа */
+    aspect-ratio: 1 / 1; /* Гарантирует идеальный круг */
+    background: #303030;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    margin-right: 3px;
+}
+
+.footer-social a svg,
+.footer-social a img {
+    display: block;
+    width: 20px;  /* Управляете только размером самой иконки */
+    height: 20px;
+}
+
+.footer-social a:hover {
+    background: var(--accent-color);
+}
+
+.footer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+

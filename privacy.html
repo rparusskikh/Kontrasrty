@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html class="page" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="./js/index.js" type="module"></script>
+    <title>Контрасты</title>
+    <link rel="icon" type="image/png" href="./images/logo.png">
+    <link rel="apple-touch-icon" href="./images/logo.png">
+    
+</head>
+<body class="page__body">
+    <header class="header">
+		<div class="container header__container">
+            <a class="logo header__logo" href="index.html">
+                <picture>
+                    <source srcset="./images/logo.webp" type="image/webp">
+                    <img
+                        class="footer__logo-img"
+                        src="./images/logo.png"
+                        alt="Логотип Контрасты"
+                        loading="lazy"
+                    />
+                </picture>
+            </a>
+            <nav
+				class="menu header__menu"
+                id="header__menu"
+                aria-label="Главное меню"
+            >
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <a class="menu__link" href="index.html">Главное</a>
+                    </li>
+                    <li class="menu__item">
+                        <a class="menu__link" href="set.html">Набор</a>
+                    <li class="menu__item">
+                        <a class="menu__link" href="about.html">О нас</a>
+                    </li>
+                    <li class="menu__item">
+                        <a class="menu__link" href="blog.html">Блог</a>
+                    </li>
+                    <li class="menu__item">
+                        <a class="menu__link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
+            </nav>
+            <a class="header__number menu__link" href="tel:+79213427980">+7 (921) 342-79-80</a>
+            <button class="button header__burger burger" 
+                aria-label="Открыть меню" 
+                aria-expanded="false" 
+                aria-controls="header__menu"
+            >
+                <svg width="24" height="24">
+                    <use 
+                        class="burger__icon-menu"  
+                        href="./icons/header/burger.svg#menu-burger">
+                    </use>
+                    <use 
+                        class="burger__icon-cross" 
+                        href="./icons/header/burger.svg#menu-cross">
+                    </use>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" class="main legal-page">
+        <div class="container">
+            <!-- Шапка документа -->
+            <div class="legal-hero">
+            <nav class="legal-breadcrumbs" aria-label="Хлебные крошки">
+                <a href="index.html">Главная</a>
+                <span aria-hidden="true">•</span>
+                <span aria-current="page">Политика конфиденциальности</span>
+            </nav>
+
+            <span class="legal-badge">Документ от 01.09.2026</span>
+            <h1 class="legal-title">Политика в отношении обработки персональных данных</h1>
+            <p class="legal-subtitle">
+                Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта ансамбля современного эстрадного танца «Контрасты» в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».
+            </p>
+            </div>
+
+            <!-- Двухколоночная сетка: навигация слева + текст справа -->
+            <div class="legal-layout">
+            <aside class="legal-sidebar" aria-label="Оглавление документа">
+                <div class="legal-nav-card">
+                <span class="legal-nav-card__title">Содержание</span>
+                <ul class="legal-nav-list">
+                    <li><a href="#general">1. Общие положения</a></li>
+                    <li><a href="#data-types">2. Какие данные мы собираем</a></li>
+                    <li><a href="#purposes">3. Цели обработки данных</a></li>
+                    <li><a href="#storage">4. Хранение и защита</a></li>
+                    <li><a href="#cookies">5. Файлы cookie и аналитика</a></li>
+                    <li><a href="#rights">6. Права пользователей</a></li>
+                    <li><a href="#operator">7. Контакты оператора</a></li>
+                </ul>
+                </div>
+            </aside>
+
+            <article class="legal-content">
+                <section id="general" class="legal-section">
+                <h2>1. Общие положения</h2>
+                <p>
+                    Настоящая Политика конфиденциальности (далее — Политика) действует в отношении всей информации, которую администрация сайта ансамбля современного эстрадного танца «Контрасты» (далее — Оператор) может получить о Пользователе (родителе или законном представителе ребёнка) во время использования сайта.
+                </p>
+                <p>
+                    Заполнение форм обратной связи, отправка заявки на просмотр или продолжение использования сайта означает безоговорочное согласие Пользователя с настоящей Политикой и указанными в ней условиями обработки персональных данных.
+                </p>
+                </section>
+
+                <section id="data-types" class="legal-section">
+                <h2>2. Какие персональные данные мы собираем</h2>
+                <p>Оператор обрабатывает только те данные, которые Пользователь добровольно указывает при заполнении форм на сайте:</p>
+                <ul class="legal-list">
+                    <li>Фамилия и имя ребёнка, а также месяц и год его рождения (для определения возрастной группы);</li>
+                    <li>Фамилия, имя и отчество родителя (законного представителя);</li>
+                    <li>Контактный номер телефона и адрес электронной почты;</li>
+                    <li>Адрес проживания (указывается по желанию);</li>
+                    <li>Текст сообщения или комментария, направленного через форму обратной связи.</li>
+                </ul>
+                </section>
+
+                <section id="purposes" class="legal-section">
+                <h2>3. Цели обработки персональных данных</h2>
+                <p>Персональные данные Пользователя обрабатываются исключительно в следующих целях:</p>
+                <ul class="legal-list">
+                    <li>Запись ребёнка на просмотр и пробные занятия в ансамбль «Контрасты»;</li>
+                    <li>Обратная связь с родителями (законными представителями), уточнение расписания и условий обучения;</li>
+                    <li>Ответы на вопросы и обращения, направленные через раздел «Контакты»;</li>
+                    <li>Улучшение работы сайта и удобства навигации.</li>
+                </ul>
+                </section>
+
+                <section id="storage" class="legal-section">
+                <h2>4. Порядок хранения и защиты данных</h2>
+                <p>
+                    Оператор обеспечивает сохранность персональных данных и принимает все необходимые организационные и технические меры для защиты информации от неправомерного доступа, уничтожения, изменения или распространения.
+                </p>
+                <p>
+                    Персональные данные Пользователя ни при каких условиях не передаются третьим лицам, за исключением случаев, прямо предусмотренных действующим законодательством Российской Федерации.
+                </p>
+                </section>
+
+                <section id="cookies" class="legal-section">
+                <h2>5. Использование файлов cookie</h2>
+                <p>
+                    Сайт использует файлы cookie и стандартные сервисы веб-аналитики для корректного отображения страниц, сохранения настроек пользователя и анализа посещаемости. Вы можете в любой момент отключить сохранение файлов cookie в настройках своего браузера.
+                </p>
+                </section>
+
+                <section id="rights" class="legal-section">
+                <h2>6. Права пользователя и отзыв согласия</h2>
+                <p>
+                    Пользователь имеет право в любой момент уточнить свои персональные данные, потребовать их блокирования, удаления или отозвать ранее данное согласие на обработку, направив обращение на электронную почту Оператора <a href="mailto:kontrastyspb@yandex.ru">kontrastyspb@yandex.ru</a> с пометкой «Отзыв согласия на обработку персональных данных».
+                </p>
+                </section>
+
+                <section id="operator" class="legal-section">
+                <h2>7. Реквизиты и контакты оператора</h2>
+                <div class="legal-info-box">
+                    <div class="legal-info-box__row">
+                    <span>Коллектив:</span>
+                    <strong>Ансамбль современного эстрадного танца «Контрасты»</strong>
+                    </div>
+                    <div class="legal-info-box__row">
+                    <span>Учреждение:</span>
+                    <strong>ГБУ ДО «Правобережный дом детского творчества» Невского района Санкт-Петербурга</strong>
+                    </div>
+                    <div class="legal-info-box__row">
+                    <span>Адрес:</span>
+                    <strong>193315, г. Санкт-Петербург, ул. Новосёлов, д. 59, кабинет 305</strong>
+                    </div>
+                    <div class="legal-info-box__row">
+                    <span>Телефон:</span>
+                    <strong><a href="tel:+79213427980">+7 (921) 342-79-80</a></strong>
+                    </div>
+                    <div class="legal-info-box__row">
+                    <span>Электронная почта:</span>
+                    <strong><a href="mailto:kontrastyspb@yandex.ru">kontrastyspb@yandex.ru</a></strong>
+                    </div>
+                </div>
+                </section>
+            </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <main class="footer__main">
+                <div class="footer__media">
+                    <div class="footer-logo">
+                        <a class="footer-logo" href="#">
+                           <picture>
+                                <source srcset="./images/logo.webp" type="image/webp">
+                                <img
+                                    class="footer__logo-img"
+                                    src="./images/logo.png"
+                                    alt="Логотип Контрасты"
+                                    loading="lazy"
+                                />
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="ВКонтакте">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/instagram.svg"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/vk.svg"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Rutube">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/max.svg"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Max">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/rutube.svg"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer__column">
+                    <div class="footer__contact">
+                        <div class="footer__contact-inner">
+                            <h5 class="footer__title">Контакты</h5>
+                            <ul class="footer__menu__list">
+                                <li>
+                                    Адрес: 
+                                    <a class="menu__link" href="https://yandex.ru/maps/-/CXT8A8-B" target="_blank" rel="noopener noreferrer">
+                                    ул. Новоселов 59 кабинет 305
+                                    </a>
+                                </li>
+                                <li>
+                                    Телефон: 
+                                    <a class="menu__link" href="tel:+79213427980">+7 (921) 342-79-80</a>
+                                </li>
+                                <li>
+                                    Почта: 
+                                    <a class="menu__link" href="kontrastyspb@yandex.ru">kontrastyspb@yandex.ru</a>
+                                </li>
+                            </ul>
+                        </div>                        
+                    </div>
+                    <div class="footer__column-2-3">
+                        <div class="footer__useful-links">
+                            <h5 class="footer__title">Полезные ссылки</h5>
+                            <nav
+                                class="menu footer__menu"
+                                id="header__menu"
+                                aria-label="Главное меню"
+                            >
+                                <ul class="footer__menu__list">
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="index.html">Главное</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="set.html">Набор</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="about.html">О нас</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="blog.html">Блог</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="contacts.html">Контакты</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <div class="footer__other">
+                            <h5 class="footer__title">Прочее</h5>
+                            <ul class="footer__menu__list">
+                                <li class="menu__item">
+                                    <a class="menu__link" href="consent.html">Согласие пользователя</a>
+                                </li>
+                                <li class="menu__item">
+                                    <a class="menu__link" href="privacy.html">Политика конфиденциальности</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="footer__footer">
+                <p class="copyright-text">&copy; <span id="current-year">2026</span> Ансамбль современного эстрадного танца «Контрасты». Все права защищены.</p>
+            </footer>
+        </div>
+    </footer>
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление об использовании файлов cookie" hidden>
+    <div class="cookie-banner__inner">
+        <p class="cookie-banner__text">
+        Мы используем файлы cookie, чтобы сайт работал корректно и становился удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с нашей
+        <a href="privacy.html" class="cookie-banner__link">политикой конфиденциальности</a>.
+        </p>
+        <button type="button" class="btn-primary cookie-banner__btn" id="cookieAccept">Хорошо</button>
+    </div>
+    </div>
+</body>
+</html>

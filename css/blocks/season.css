@@ -1,0 +1,500 @@
+/* --- Базовая обёртка страницы сезона --- */
+.season-page {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.5;
+  padding: 40px 0 var(--section-padding);
+  -webkit-font-smoothing: antialiased;
+}
+
+.season-page *,
+.season-page *::before,
+.season-page *::after {
+  box-sizing: border-box;
+}
+
+.season-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* --- Верхняя панель: хлебные крошки + заголовок --- */
+.season-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.season-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.season-breadcrumbs a {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color var(--transition-time) ease;
+}
+
+.season-breadcrumbs a:hover {
+  color: var(--accent-color);
+}
+
+.season-breadcrumbs__dot,
+.season-breadcrumbs__current {
+  color: var(--text-subtle);
+}
+
+.season-topbar__title {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+}
+
+/* --- Сетка карточек --- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+/* --- Горизонтальная карточка события --- */
+.event-card {
+  display: flex;
+  background-color: var(--main-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-time) ease, box-shadow var(--transition-time) ease, border-color var(--transition-time) ease;
+  min-height: 250px;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+/* Левая часть с фото */
+.event-card__media {
+  position: relative;
+  width: 45%;
+  flex-shrink: 0;
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+.event-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-time) ease;
+}
+
+.event-card:hover .event-card__media img {
+  transform: scale(1.05);
+}
+
+.event-card__count {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(29, 29, 27, 0.78);
+  backdrop-filter: blur(4px);
+  color: var(--main-color);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Правая текстовая часть */
+.event-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px;
+  flex-grow: 1;
+}
+
+/* Верхняя строка в карточке: дата всегда сверху, акцентный текст под ней */
+.event-card__header-row {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.event-card__meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 0;
+}
+
+.event-card__date {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-subtle);
+  background-color: var(--bg-color);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.event-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  color: var(--text-color);
+}
+
+.event-card__text {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.event-card__footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.event-card__action {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color var(--transition-time) ease;
+}
+
+.event-card:hover .event-card__action {
+  color: var(--accent-color);
+}
+
+/* =========================================================
+   МОДАЛЬНОЕ ОКНО ГАЛЕРЕИ
+   ========================================================= */
+.media-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-modal.is-open {
+  display: flex;
+}
+
+.media-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+}
+
+.media-modal__window {
+  position: relative;
+  z-index: var(--layer-2);
+  width: 100%;
+  height: 100%;
+  max-width: 1360px;
+  padding: 32px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-modal__close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-size: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-time) ease, border-color var(--transition-time) ease, transform var(--transition-time) ease;
+  z-index: var(--layer-3);
+}
+
+.media-modal__close:hover {
+  background: var(--main-color);
+  border-color: var(--border-hover);
+  transform: scale(1.05);
+}
+
+.media-modal__layout {
+  display: flex;
+  gap: 32px;
+  height: 100%;
+  align-items: center;
+}
+
+/* Лента миниатюр слева */
+.media-modal__thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 4px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+.modal-thumb {
+  position: relative;
+  width: 68px;
+  height: 82px;
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  background-color: var(--bg-color);
+  padding: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--transition-time) ease, opacity var(--transition-time) ease;
+  opacity: 0.7;
+}
+
+.modal-thumb:hover {
+  opacity: 1;
+}
+
+.modal-thumb.is-active {
+  border-color: var(--text-color);
+  opacity: 1;
+}
+
+.modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius-md) - 4px);
+  display: block;
+}
+
+.modal-thumb__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--main-color);
+  font-size: 16px;
+}
+
+/* Центральная область просмотра */
+.media-modal__stage {
+  flex-grow: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Обёртка для окна просмотра и стрелок */
+.media-modal__viewer-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Рамка и скругление строго по контуру самой фотографии */
+.media-modal__viewer {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  background-color: transparent;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.media-modal__viewer img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
+/* Для видео задаём чёткую ширину и пропорцию 16:9 */
+.media-modal__viewer iframe,
+.media-modal__viewer video {
+  width: 820px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: 78vh;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: #000;
+  display: block;
+}
+
+/* Кнопки-стрелки «Назад» и «Вперёд» */
+.media-modal__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) ;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-time) ease, border-color var(--transition-time) ease, transform var(--transition-time) ease, box-shadow var(--transition-time) ease;
+  z-index: var(--layer-3);
+  user-select: none;
+  font-size: 22px;
+}
+
+.media-modal__nav:hover {
+  background-color: var(--main-color);
+  border-color: var(--border-hover);
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: var(--shadow-md);
+}
+
+.media-modal__nav--prev {
+  left: 16px;
+}
+
+.media-modal__nav--next {
+  right: 16px;
+}
+
+.media-modal__nav.is-hidden {
+  display: none;
+}
+
+.media-modal__caption {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+  text-align: center;
+}
+
+/* --- Адаптив под планшеты и телефоны --- */
+@media (max-width: 960px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .season-page {
+    padding: 28px 0 var(--section-padding-mob);
+  }
+
+  .season-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .season-topbar__title {
+    font-size: 24px;
+  }
+
+  .event-card {
+    flex-direction: column;
+  }
+
+  .event-card__media {
+    width: 100%;
+    height: 220px;
+  }
+
+  .media-modal__window {
+    padding: 64px 16px 20px;
+  }
+
+  .media-modal__layout {
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .media-modal__thumbs {
+    flex-direction: row;
+    width: 100%;
+    max-height: none;
+    overflow-x: auto;
+    margin-top: 0;
+  }
+
+  .modal-thumb {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  .media-modal__viewer-wrap {
+    height: 62vh;
+  }
+
+  .media-modal__viewer,
+  .media-modal__viewer img,
+  .media-modal__viewer iframe,
+  .media-modal__viewer video {
+    max-height: 62vh;
+  }
+
+  .media-modal__nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .media-modal__nav--prev {
+    left: 10px;
+  }
+
+  .media-modal__nav--next {
+    right: 10px;
+  }
+}

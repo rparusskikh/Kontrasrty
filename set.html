@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="page" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="./js/index.js" type="module"></script>
+    <title>Контрасты</title>
+    <link rel="icon" type="image/png" href="./images/logo.png">
+    <link rel="apple-touch-icon" href="./images/logo.png">
+    
+</head>
+<body class="page__body">
+    <header class="header">
+		<div class="container header__container">
+            <a class="logo header__logo" href="index.html">
+                <picture>
+                    <source srcset="./images/logo.webp" type="image/webp">
+                    <img
+                        class="footer__logo-img"
+                        src="./images/logo.png"
+                        alt="Логотип Контрасты"
+                        loading="lazy"
+                    />
+                </picture>
+            </a>
+            <nav
+				class="menu header__menu"
+                id="header__menu"
+                aria-label="Главное меню"
+            >
+                <ul class="menu__list">
+                    <li class="menu__item">
+                        <a class="menu__link" href="index.html">Главное</a>
+                    </li>
+                    <li class="menu__item">
+                        <a class="menu__link menu__link--active" href="set.html">Набор</a>
+                    <li class="menu__item">
+                        <a class="menu__link" href="about.html">О нас</a>
+                    </li>
+                    <li class="menu__item">
+                        <a class="menu__link" href="blog.html">Блог</a>
+                    </li>
+                    <li class="menu__item">
+                        <a class="menu__link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
+            </nav>
+            <a class="header__number menu__link" href="tel:+79213427980">+7 (921) 342-79-80</a>
+            <button class="button header__burger burger" 
+                aria-label="Открыть меню" 
+                aria-expanded="false" 
+                aria-controls="header__menu"
+            >
+                <svg width="24" height="24">
+                    <use 
+                        class="burger__icon-menu"  
+                        href="./icons/header/burger.svg#menu-burger">
+                    </use>
+                    <use 
+                        class="burger__icon-cross" 
+                        href="./icons/header/burger.svg#menu-cross">
+                    </use>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="enrollment">
+        <div class="container">
+            
+            <!-- Верхний блок с логотипом и заголовком -->
+            <div class="enrollment__hero">
+            <div class="enrollment__logo-wrap">
+                <picture>
+                    <source srcset="./images/logo.webp" type="image/webp">
+                    <img
+                        class="enrollment__logo"
+                        src="./images/logo.png"
+                        alt="Логотип Контрасты"
+                        loading="lazy"
+                    />
+                </picture>
+            </div>
+            <span class="enrollment__badge">Сезон 2026–2027</span>
+            <h1 class="enrollment__title">В новом учебном году проходит набор</h1>
+            <p class="enrollment__subtitle">
+                Приглашаем <strong>девочек и мальчиков с 7 до 8 лет</strong> в группы первого года обучения. 
+                Просмотры пройдут в сентябре 2026 г.
+            </p>
+            <div class="enrollment__actions">
+                <button type="button" class="btn-primary" data-modal-open>Запись на просмотр</button>
+                <a href="https://vk.com/kontrastyspb" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Написать в ВКонтакте
+                </a>
+            </div>
+            </div>
+
+            <!-- Сетка с расписанием и способами связи -->
+            <div class="enrollment__grid">
+            
+            <!-- Карточка расписания -->
+            <div class="info-card">
+                <h2 class="info-card__title">Расписание 1 года обучения</h2>
+                <p class="info-card__note">На 2026–2027 учебный год</p>
+                <ul class="schedule-list">
+                <li class="schedule-list__item">
+                    <span class="schedule-list__days">Вторник, четверг</span>
+                    <span class="schedule-list__time">15:30 – 17:00</span>
+                </li>
+                <li class="schedule-list__item">
+                    <span class="schedule-list__days">Среда, пятница</span>
+                    <span class="schedule-list__time">15:30 – 17:00</span>
+                </li>
+                </ul>
+            </div>
+
+            <!-- Карточка контактов для записи -->
+            <div class="info-card">
+                <h2 class="info-card__title">Как записаться</h2>
+                <p class="info-card__text">
+                Оставьте заявку через кнопку на сайте или свяжитесь с нами удобным способом:
+                </p>
+                <div class="contact-links">
+                <a href="https://vk.com/kontrastyspb" target="_blank" rel="noopener noreferrer" class="contact-links__item">
+                    <span class="contact-links__label">Запись Online в ВК:</span>
+                    <span class="contact-links__value">vk.com/kontrastyspb (в личные сообщения)</span>
+                </a>
+                <a href="tel:+79213427980" class="contact-links__item">
+                    <span class="contact-links__label">Мессенджеры для связи:</span>
+                    <span class="contact-links__value">+7 (921) 342-79-80</span>
+                </a>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- Блок про руководителя и родительское собрание -->
+            <div class="leader-card">
+            <div class="leader-card__content">
+                <span class="leader-card__role">Просмотр проводит руководитель коллектива</span>
+                <h2 class="leader-card__name">Королькова-Ганч Елена Анатольевна</h2>
+                <p class="leader-card__bio text-regular">
+                Выпускница Академии Русского балета имени А.Я. Вагановой, педагог дополнительного образования высшей категории, двукратный обладатель Медалей «За заслуги в культуре и искусстве» Российского Творческого Союза работников культуры Российской Федерации и Экспертного совета Евразийской Лиги Содружеств Российской Федерации. Обладатель Диплома Правительства Санкт-Петербурга «За вклад в дополнительное образование».
+                </p>
+                <div class="leader-card__notice">
+                Для родителей будущих воспитанников коллектива будет организовано родительское собрание — о дате сообщим позже.
+                </div>
+            </div>
+            <div class="leader-card__footer">
+                <button type="button" class="btn-primary" data-modal-open>Запись на просмотр</button>
+            </div>
+            </div>
+
+        </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <main class="footer__main">
+                <div class="footer__media">
+                    <div class="footer-logo">
+                        <a class="footer-logo" href="#">
+                           <picture>
+                                <source srcset="./images/logo.webp" type="image/webp">
+                                <img
+                                    class="footer__logo-img"
+                                    src="./images/logo.png"
+                                    alt="Логотип Контрасты"
+                                    loading="lazy"
+                                />
+                            </picture>
+                        </a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="ВКонтакте">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/instagram.svg"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/vk.svg"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Rutube">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/max.svg"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Max">
+                            <svg width="20" height="20">
+                            <use href="./icons/social/rutube.svg"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer__column">
+                    <div class="footer__contact">
+                        <div class="footer__contact-inner">
+                            <h5 class="footer__title">Контакты</h5>
+                            <ul class="footer__menu__list">
+                                <li>
+                                    Адрес: 
+                                    <a class="menu__link" href="https://yandex.ru/maps/-/CXT8A8-B" target="_blank" rel="noopener noreferrer">
+                                    ул. Новоселов 59 кабинет 305
+                                    </a>
+                                </li>
+                                <li>
+                                    Телефон: 
+                                    <a class="menu__link" href="tel:+79213427980">+7 (921) 342-79-80</a>
+                                </li>
+                                <li>
+                                    Почта: 
+                                    <a class="menu__link" href="kontrastyspb@yandex.ru">kontrastyspb@yandex.ru</a>
+                                </li>
+                            </ul>
+                        </div>                        
+                    </div>
+                    <div class="footer__column-2-3">
+                        <div class="footer__useful-links">
+                            <h5 class="footer__title">Полезные ссылки</h5>
+                            <nav
+                                class="menu footer__menu"
+                                id="header__menu"
+                                aria-label="Главное меню"
+                            >
+                                <ul class="footer__menu__list">
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="index.html">Главное</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="set.html">Набор</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="about.html">О нас</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="blog.html">Блог</a>
+                                    </li>
+                                    <li class="menu__item">
+                                        <a class="menu__link" href="contacts.html">Контакты</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <div class="footer__other">
+                            <h5 class="footer__title">Прочее</h5>
+                            <ul class="footer__menu__list">
+                                <li class="menu__item">
+                                    <a class="menu__link" href="consent.html">Согласие пользователя</a>
+                                </li>
+                                <li class="menu__item">
+                                    <a class="menu__link" href="privacy.html">Политика конфиденциальности</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="footer__footer">
+                <p class="copyright-text">&copy; <span id="current-year">2026</span> Ансамбль современного эстрадного танца «Контрасты». Все права защищены.</p>
+            </footer>
+        </div>
+    </footer>
+    <dialog class="modal" id="feedback-modal">
+        <div class="modal-form-card">
+                <button
+                    type="button"
+                    class="modal__close"
+                    data-modal-close
+                    aria-label="Закрыть окно"
+                    >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            
+            <div class="modal-form-card__header">
+                <h3 class="modal-form-card__title">Записаться на занятия</h3>
+                <p class="modal-form-card__desc">
+                Если у вас есть вопросы или вы хотите записать ребёнка, заполните эту форму. Спасибо!
+                </p>
+            </div>
+
+            <form class="modal-form" action="#" method="POST">
+                
+                <div class="modal-form__group">
+                <span class="modal-form__group-title">Данные ребёнка</span>
+                <div class="modal-form__row modal-form__row--2">
+                    <input 
+                    type="text" 
+                    name="child_name" 
+                    class="modal-form__input" 
+                    placeholder="Фамилия Имя ребёнка *" 
+                    required
+                    >
+                    <input 
+                    type="text" 
+                    name="child_birth" 
+                    class="modal-form__input" 
+                    placeholder="Месяц и год рождения *" 
+                    required
+                    >
+                </div>
+                </div>
+
+                <div class="modal-form__group">
+                <span class="modal-form__group-title">Данные родителя</span>
+                <div class="modal-form__row">
+                    <input 
+                    type="text" 
+                    name="parent_name" 
+                    class="modal-form__input" 
+                    placeholder="ФИО родителя *" 
+                    required
+                    >
+                </div>
+                <div class="modal-form__row modal-form__row--2">
+                    <input 
+                    type="tel" 
+                    name="phone" 
+                    class="modal-form__input" 
+                    placeholder="Контактный номер телефона *" 
+                    required
+                    >
+                    <input 
+                    type="email" 
+                    name="email" 
+                    class="modal-form__input" 
+                    placeholder="Эл. почта *" 
+                    required
+                    >
+                </div>
+                </div>
+
+                <div class="modal-form__group">
+                <span class="modal-form__group-title">Адрес</span>
+                <div class="modal-form__row">
+                    <input 
+                    type="text" 
+                    name="address" 
+                    class="modal-form__input" 
+                    placeholder="Город, улица, дом, квартира"
+                    >
+                </div>
+                </div>
+
+                <div class="modal-form__group">
+                <span class="modal-form__group-title">Вопросы / комментарии</span>
+                <div class="modal-form__row">
+                    <textarea 
+                    name="message" 
+                    class="modal-form__textarea" 
+                    placeholder="Сообщение"
+                    ></textarea>
+                </div>
+                </div>
+
+                <label class="modal-form__checkbox">
+                <input type="checkbox" name="privacy" required>
+                <span class="modal-form__checkbox-mark"></span>
+                <span class="modal-form__checkbox-text">
+                    Ставя галочку, я даю <a href="consent.html" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> и соглашаюсь с <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>
+                </span>
+                </label>
+
+                <button type="submit" class="modal-form__btn">Отправить</button>
+            </form>
+
+        </div>
+   </dialog>
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление об использовании файлов cookie" hidden>
+    <div class="cookie-banner__inner">
+        <p class="cookie-banner__text">
+        Мы используем файлы cookie, чтобы сайт работал корректно и становился удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с нашей
+        <a href="privacy.html" class="cookie-banner__link">политикой конфиденциальности</a>.
+        </p>
+        <button type="button" class="btn-primary cookie-banner__btn" id="cookieAccept">Хорошо</button>
+    </div>
+    </div>
+</body>
+</html>

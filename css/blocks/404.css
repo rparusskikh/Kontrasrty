@@ -1,0 +1,85 @@
+/* =========================================================
+   СТРАНИЦА ОШИБКИ 404
+   ========================================================= */
+.error-page {
+  min-height: calc(100dvh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0 var(--section-padding);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.error-card {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 56px 40px;
+  text-align: center;
+  background-color: var(--main-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.error-card__badge {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+}
+
+.error-card__code {
+  font-size: clamp(72px, 12vw, 120px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text-color);
+  margin-bottom: 16px;
+}
+
+.error-card__title {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-color);
+}
+
+.error-card__text {
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.error-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .error-page {
+    padding: 40px 0 var(--section-padding-mob);
+  }
+
+  .error-card {
+    padding: 36px 24px;
+  }
+
+  .error-card__actions {
+    flex-direction: column;
+  }
+
+  .error-card__actions .btn-primary,
+  .error-card__actions .btn-secondary {
+    width: 100%;
+  }
+}

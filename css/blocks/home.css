@@ -1,0 +1,428 @@
+/* --- Главная страница --- */
+.home-page {
+  color: var(--text-color);
+  background-color: var(--main-color);
+}
+
+.home-section {
+  padding: var(--section-padding) 0;
+}
+
+.home-section--gray {
+  background-color: var(--bg-color);
+}
+
+.home-section--bottom {
+  padding-top: 0;
+  padding-bottom: var(--section-padding);
+}
+
+.home-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 10px;
+}
+
+.home-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+}
+
+.home-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.home-section__footer {
+  margin-top: 32px;
+}
+
+/* =========================================================
+   1. HERO-СЛАЙДЕР (БАННЕР)
+   ========================================================= */
+.home-hero {
+  padding: 20px 0 36px;
+}
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--text-color);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-slider__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slider__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-slider__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: var(--layer-1);
+}
+
+.hero-slider__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  transition: transform 6s ease;
+}
+
+.hero-slider__slide.is-active .hero-slider__img {
+  transform: scale(1);
+}
+
+/* Мягкий градиент снизу-слева, чтобы белый текст всегда читался идеально */
+.hero-slider__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(29, 29, 27, 0.82) 0%,
+    rgba(29, 29, 27, 0.48) 55%,
+    rgba(29, 29, 27, 0.15) 100%
+  );
+}
+
+.hero-slider__content {
+  position: relative;
+  z-index: var(--layer-2);
+  max-width: 680px;
+  padding: 48px 56px 64px;
+  color: var(--main-color);
+}
+
+.hero-slider__badge {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--main-color);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-pill);
+}
+
+.hero-slider__title {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 3.8vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--main-color);
+}
+
+.hero-slider__text {
+  margin: 0 0 28px;
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-slider__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-slider__actions .btn-primary {
+  background-color: var(--main-color);
+  color: var(--text-color);
+  border-color: var(--main-color);
+}
+
+.hero-slider__actions .btn-primary:hover {
+  background-color: var(--bg-color);
+  border-color: var(--bg-color);
+}
+
+.hero-slider__btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--main-color);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-time) ease;
+}
+
+.hero-slider__btn-glass:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Стрелки слайдера */
+.hero-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--layer-3);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--main-color);
+  font-size: 24px;
+  line-height: 0;
+  padding-bottom: 3px; /* компенсирует смещение глифа ‹ › в шрифте Montserrat */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-time) ease, transform var(--transition-time) ease;
+}
+
+.hero-slider__arrow:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.hero-slider__arrow--prev {
+  left: 20px;
+}
+
+.hero-slider__arrow--next {
+  right: 20px;
+}
+
+/* Точки внизу слайдера */
+.hero-slider__dots {
+  position: absolute;
+  bottom: 22px;
+  left: 56px;
+  z-index: var(--layer-3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-slider__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.45);
+  transition: width var(--transition-time) ease, background-color var(--transition-time) ease;
+}
+
+.hero-slider__dot.is-active {
+  width: 26px;
+  background: var(--main-color);
+}
+
+/* =========================================================
+   2. О КОЛЛЕКТИВЕ И ЦИФРЫ
+   ========================================================= */
+.home-about__head {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.home-about__desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.home-stat-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-stat-card__num {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-color);
+}
+
+.home-stat-card__label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   3. БАННЕР НАБОРА
+   ========================================================= */
+.home-enroll-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 44px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.home-enroll-banner__info {
+  max-width: 620px;
+}
+
+.home-enroll-banner__title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.home-enroll-banner__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.home-enroll-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   4. НИЖНЯЯ ПАНЕЛЬ КОНТАКТОВ
+   ========================================================= */
+.home-contacts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 36px;
+  background-color: var(--main-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-contacts-bar__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-contacts-bar__label {
+  font-size: 13px;
+  color: var(--text-subtle);
+}
+
+.home-contacts-bar__value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color var(--transition-time) ease;
+}
+
+a.home-contacts-bar__value:hover {
+  color: var(--accent-color);
+}
+
+/* =========================================================
+   АДАПТИВ
+   ========================================================= */
+@media (max-width: 960px) {
+  .home-about__head,
+  .home-enroll-banner {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-section {
+    padding: var(--section-padding-mob) 0;
+  }
+
+  .home-section--bottom {
+    padding-top: 0;
+    padding-bottom: var(--section-padding-mob);
+  }
+
+  .hero-slider {
+    height: 460px;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-slider__content {
+    padding: 28px 24px 56px;
+  }
+
+  .hero-slider__arrow {
+    display: none;
+  }
+
+  .hero-slider__dots {
+    left: 24px;
+    bottom: 18px;
+  }
+
+  .home-section__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .home-enroll-banner,
+  .home-contacts-bar {
+    padding: 24px;
+  }
+}

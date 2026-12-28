@@ -1,0 +1,182 @@
+/* Основная секция */
+.contacts__section {
+  padding: var(--section-padding) 0;
+  background-color: var(--main-color);
+  color: var(--text-color);
+}
+
+/* Две колонки: слева инфо, справа форма */
+.contacts__columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.contacts__info {
+  flex: 0 0 35%;
+}
+
+.contacts__question {
+  flex: 1;
+}
+
+/* Заголовки колонок */
+.contact-title h4,
+.contacts__option h4 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 35px 0;
+  color: var(--text-color);
+}
+
+/* Элементы контактов (иконка + текст в ряд) */
+.contacts-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.contacts-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Круглая подложка для иконок */
+.contacts-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contacts-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--text-color);
+  stroke: var(--text-color);
+}
+
+/* Текст контактов */
+.contacts-text ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contacts-text li {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+.contacts-text li span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-subtle);
+  margin-bottom: 2px;
+}
+
+/* Стилизация формы */
+.contacts__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Имя и Почта в одну строку */
+.contacts__form-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contacts__form input,
+.contacts__form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text-color);
+  transition: border-color var(--transition-time) ease, background-color var(--transition-time) ease;
+}
+
+.contacts__form input::placeholder,
+.contacts__form textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+.contacts__form input:focus,
+.contacts__form textarea:focus {
+  border-color: var(--text-color);
+  background-color: var(--main-color);
+}
+
+/* Поле сообщения */
+.contacts__form-message {
+  grid-column: 1 / -1;
+}
+
+.contacts__form-message textarea {
+  min-height: 140px;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+
+/* Кнопка отправки */
+.contacts-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background-color: var(--text-color);
+  color: var(--main-color);
+  border: 1px solid var(--text-color);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-time) ease, border-color var(--transition-time) ease, box-shadow var(--transition-time) ease, transform var(--transition-time) ease;
+}
+
+.contacts-btn:hover {
+  background-color: var(--btn-hover);
+  border-color: var(--btn-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.contacts-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Адаптив под планшеты и телефоны */
+@media (max-width: 768px) {
+  .contacts__section {
+    padding: var(--section-padding-mob) 0;
+  }
+
+  .contacts__columns {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .contacts__form-info {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts-btn {
+    width: 100%;
+  }
+}
+
+.map {
+  height: 500px;
+}

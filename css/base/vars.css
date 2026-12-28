@@ -1,0 +1,47 @@
+:root {
+  /* font-family */
+  --font-family: "Montserrat", sans-serif;
+
+  /* colors: базовые */
+  --text-color: rgb(29 29 27);
+  --text-muted: rgb(82 82 91);       /* читаемый серый для описаний и подзаголовков */
+  --text-subtle: rgb(142 142 141);   /* светло-серый для дат, меток и плейсхолдеров */
+  --footer-text-color: rgb(142 142 141);
+
+  --accent-color: rgb(207 21 45);
+  --accent-hover: rgb(180 17 38);    /* глубокий красный для наведения на акценты */
+
+  --bg-color: rgb(246 246 246);      /* светло-серый фон секций и плашек */
+  --main-color: rgb(255 255 255);    /* чистый белый для карточек и основного фона */
+  --btn-hover: rgb(51 51 51);        /* цвет темных кнопок при наведении */
+
+  /* borders */
+  --border-color: rgb(234 236 239);  /* стандартные рамки и разделители */
+  --border-hover: rgb(209 213 219);  /* рамки при наведении */
+
+  /* border-radius */
+  --radius-sm: 6px;                  /* инпуты и строгие кнопки в формах */
+  --radius-md: 14px;                 /* внутренние плашки и миниатюры */
+  --radius-lg: 24px;                 /* крупные карточки, баннеры и слайдер */
+  --radius-pill: 100px;              /* круглые кнопки и бейджи */
+
+  /* shadows */
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.04);   /* легкая тень карточек в покое */
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.08);  /* тень при наведении и у модалок */
+
+  /* container & spacing */
+  --container-width: 1240px;
+  --container-padding: 15px;
+  --section-padding: 80px;           /* стандартный отступ секций на десктопе */
+  --section-padding-mob: 50px;       /* отступ секций на мобильных */
+
+  /* transitions */
+  --transition-time: 0.2s;
+
+  /* layers */
+  --layer-negative: -1;
+  --layer-0: 0;
+  --layer-1: 1;
+  --layer-2: 2;
+  --layer-3: 3;
+}
